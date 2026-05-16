@@ -18,7 +18,7 @@ except ImportError:
     SHOPPING_READY = False
 
 try:
-    from rembg import remove
+    
     REMBG_AVAILABLE = True
 except ImportError:
     REMBG_AVAILABLE = False
@@ -154,6 +154,7 @@ with left_panel:
             st.session_state.uploaded_decor_names = current_names
             st.session_state.decor_items = [] 
             if REMBG_AVAILABLE:
+                from rembg import remove
                 my_bar = st.progress(0, text="✂️ กำลังตัดพื้นหลังเฟอร์นิเจอร์...")
                 for i, file in enumerate(decor_uploads):
                     st.session_state.decor_items.append(remove(fix_image_orientation(Image.open(file))))
